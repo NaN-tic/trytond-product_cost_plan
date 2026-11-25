@@ -1,0 +1,542 @@
+#
+msgid ""
+msgstr ""
+"Language: km\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "field:product.cost.plan,all_products:"
+msgid "All Products"
+msgstr "ផលិតផលទាំងអស់"
+
+msgctxt "field:product.cost.plan,bom:"
+msgid "BOM"
+msgstr "បញ្ជីសម្ភារៈ (BOM)"
+
+msgctxt "field:product.cost.plan,boms:"
+msgid "BOMs"
+msgstr "បញ្ជីសម្ភារៈ"
+
+msgctxt "field:product.cost.plan,cost_price:"
+msgid "Unit Cost Price"
+msgstr "ថ្លៃដើមក្នុងមួយឯកតា"
+
+msgctxt "field:product.cost.plan,costs:"
+msgid "Costs"
+msgstr "ថ្លៃដើម"
+
+msgctxt "field:product.cost.plan,name:"
+msgid "Name"
+msgstr "ឈ្មោះ"
+
+msgctxt "field:product.cost.plan,notes:"
+msgid "Notes"
+msgstr "កំណត់ចំណាំ"
+
+msgctxt "field:product.cost.plan,number:"
+msgid "Number"
+msgstr "លេខ"
+
+msgctxt "field:product.cost.plan,operations:"
+msgid "Operations"
+msgstr "ប្រតិបត្តិការ"
+
+msgctxt "field:product.cost.plan,operations_cost:"
+msgid "Operations Cost"
+msgstr "ថ្លៃដើមប្រតិបត្តិការ"
+
+msgctxt "field:product.cost.plan,product:"
+msgid "Product"
+msgstr "ផលិតផល"
+
+msgctxt "field:product.cost.plan,product_cost_price:"
+msgid "Product Cost Price"
+msgstr "ថ្លៃដើមផលិតផល"
+
+msgctxt "field:product.cost.plan,product_uom_category:"
+msgid "Product UoM Category"
+msgstr "ប្រភេទឯកតារង្វាស់ផលិតផល"
+
+msgctxt "field:product.cost.plan,products:"
+msgid "Products"
+msgstr "ផលិតផល"
+
+msgctxt "field:product.cost.plan,products_cost:"
+msgid "Products Cost"
+msgstr "ថ្លៃដើមផលិតផល"
+
+msgctxt "field:product.cost.plan,quantity:"
+msgid "Quantity"
+msgstr "បរិមាណ"
+
+msgctxt "field:product.cost.plan,uom:"
+msgid "UoM"
+msgstr "ឯកតារង្វាស់"
+
+msgctxt "field:product.cost.plan,uom_digits:"
+msgid "UoM Digits"
+msgstr "ចំនួនខ្ទង់នៃឯកតារង្វាស់"
+
+msgctxt "field:product.cost.plan.bom_line,bom:"
+msgid "BOM"
+msgstr "បញ្ជីសម្ភារៈ (BOM)"
+
+msgctxt "field:product.cost.plan.bom_line,plan:"
+msgid "Plan"
+msgstr "ផែនការ"
+
+msgctxt "field:product.cost.plan.bom_line,product:"
+msgid "Product"
+msgstr "ផលិតផល"
+
+msgctxt "field:product.cost.plan.cost,cost:"
+msgid "Cost"
+msgstr "ថ្លៃដើម"
+
+msgctxt "field:product.cost.plan.cost,internal_cost:"
+msgid "Cost (Internal Use)"
+msgstr "ថ្លៃដើម (ប្រើផ្ទៃក្នុង)"
+
+msgctxt "field:product.cost.plan.cost,plan:"
+msgid "Plan"
+msgstr "ផែនការ"
+
+msgctxt "field:product.cost.plan.cost,sequence:"
+msgid "Sequence"
+msgstr "លំដាប់"
+
+msgctxt "field:product.cost.plan.cost,system:"
+msgid "System Managed"
+msgstr "គ្រប់គ្រងដោយប្រព័ន្ធ"
+
+msgctxt "field:product.cost.plan.cost,type:"
+msgid "Type"
+msgstr "ប្រភេទ"
+
+msgctxt "field:product.cost.plan.cost.type,name:"
+msgid "Name"
+msgstr "ឈ្មោះ"
+
+msgctxt "field:product.cost.plan.cost.type,plan_field_name:"
+msgid "Plan Field Name"
+msgstr "ឈ្មោះវាលផែនការ"
+
+msgctxt "field:product.cost.plan.cost.type,system:"
+msgid "System Managed"
+msgstr "គ្រប់គ្រងដោយប្រព័ន្ធ"
+
+msgctxt "field:product.cost.plan.create_bom.start,name:"
+msgid "Name"
+msgstr "ឈ្មោះ"
+
+msgctxt "field:product.cost.plan.product_line,children:"
+msgid "Children"
+msgstr "កូន"
+
+msgctxt "field:product.cost.plan.product_line,cost_price:"
+msgid "Cost Price"
+msgstr "ថ្លៃដើម"
+
+msgctxt "field:product.cost.plan.product_line,name:"
+msgid "Name"
+msgstr "ឈ្មោះ"
+
+msgctxt "field:product.cost.plan.product_line,parent:"
+msgid "Parent"
+msgstr "គំរូមេ"
+
+msgctxt "field:product.cost.plan.product_line,party_stock:"
+msgid "Party Stock"
+msgstr "ស្តុករបស់ភាគី"
+
+msgctxt "field:product.cost.plan.product_line,plan:"
+msgid "Plan"
+msgstr "ផែនការ"
+
+msgctxt "field:product.cost.plan.product_line,product:"
+msgid "Product"
+msgstr "ផលិតផល"
+
+msgctxt "field:product.cost.plan.product_line,product_cost_price:"
+msgid "Product Cost Price"
+msgstr "ថ្លៃដើមផលិតផល"
+
+msgctxt "field:product.cost.plan.product_line,product_uom_category:"
+msgid "Product Uom Category"
+msgstr "ប្រភេទឯកតារង្វាស់ផលិតផល"
+
+msgctxt "field:product.cost.plan.product_line,quantity:"
+msgid "Quantity"
+msgstr "បរិមាណ"
+
+msgctxt "field:product.cost.plan.product_line,sequence:"
+msgid "Sequence"
+msgstr "លំដាប់"
+
+msgctxt "field:product.cost.plan.product_line,total_cost:"
+msgid "Total Cost"
+msgstr "ថ្លៃដើមសរុប"
+
+msgctxt "field:product.cost.plan.product_line,unit_cost:"
+msgid "Unit Cost"
+msgstr "ថ្លៃដើមក្នុងមួយឯកតា"
+
+msgctxt "field:product.cost.plan.product_line,uom:"
+msgid "UoM"
+msgstr "ឯកតារង្វាស់"
+
+msgctxt "field:product.cost.plan.product_line,uom_digits:"
+msgid "UoM Digits"
+msgstr "ចំនួនខ្ទង់នៃឯកតារង្វាស់"
+
+msgctxt "field:product.cost.plan.step_line,calculation:"
+msgid "Calculation"
+msgstr "ការគណនា"
+
+msgctxt "field:product.cost.plan.step_line,cost_method:"
+msgid "Cost Method"
+msgstr "វិធីគណនាថ្លៃដើម"
+
+msgctxt "field:product.cost.plan.step_line,cost_price:"
+msgid "Cost Price"
+msgstr "ថ្លៃដើម"
+
+msgctxt "field:product.cost.plan.step_line,name:"
+msgid "Name"
+msgstr "ឈ្មោះ"
+
+msgctxt "field:product.cost.plan.step_line,operation:"
+msgid "Operation"
+msgstr "ប្រតិបត្តិការ"
+
+msgctxt "field:product.cost.plan.step_line,plan:"
+msgid "Plan"
+msgstr "ផែនការ"
+
+msgctxt "field:product.cost.plan.step_line,quantity:"
+msgid "Quantity"
+msgstr "បរិមាណ"
+
+msgctxt "field:product.cost.plan.step_line,quantity_digits:"
+msgid "Quantity Digits"
+msgstr "ខ្ទង់ទសភាគនៃបរិមាណ"
+
+msgctxt "field:product.cost.plan.step_line,time:"
+msgid "Time"
+msgstr "ពេលវេលា"
+
+msgctxt "field:product.cost.plan.step_line,total_cost:"
+msgid "Total Cost"
+msgstr "ថ្លៃដើមសរុប"
+
+msgctxt "field:product.cost.plan.step_line,unit_cost:"
+msgid "Unit Cost"
+msgstr "ថ្លៃដើមក្នុងមួយឯកតា"
+
+msgctxt "field:product.cost.plan.step_line,work_center:"
+msgid "Work Center"
+msgstr "មជ្ឈមណ្ឌលការងារ"
+
+msgctxt "field:product.cost.plan.step_line,work_center_category:"
+msgid "Work Center Category"
+msgstr "ប្រភេទមជ្ឈមណ្ឌលការងារ"
+
+msgctxt "field:production.configuration,product_cost_plan_sequence:"
+msgid "Product Cost Plan Sequence"
+msgstr "លំដាប់លេខផែនការថ្លៃដើមផលិតផល"
+
+msgctxt "field:production.configuration.cost_plan,company:"
+msgid "Company"
+msgstr "ក្រុមហ៊ុន"
+
+msgctxt "field:production.configuration.cost_plan,product_cost_plan_sequence:"
+msgid "Product Cost Plan Sequence"
+msgstr "លំដាប់លេខផែនការថ្លៃដើមផលិតផល"
+
+msgctxt "help:product.cost.plan.product_line,party_stock:"
+msgid "Use stock owned by party instead of company stock."
+msgstr "ប្រើស្តុករបស់ភាគីជំនួសស្តុករបស់ក្រុមហ៊ុន។"
+
+msgctxt "help:product.cost.plan.product_line,total_cost:"
+msgid "The cost of this product for total plan's quantity."
+msgstr "ថ្លៃដើមនៃផលិតផលនេះសម្រាប់បរិមាណសរុបក្នុងផែនការ។"
+
+msgctxt "help:product.cost.plan.product_line,unit_cost:"
+msgid "The cost of this product for each unit of plan's product."
+msgstr "ថ្លៃដើមនៃផលិតផលនេះសម្រាប់ផលិតផលមួយឯកតាក្នុងផែនការ។"
+
+msgctxt "help:product.cost.plan.step_line,calculation:"
+msgid ""
+"Use Standard to multiply the amount of time by the number of units produced. "
+"Use Fixed to use the indicated time once for the full plan quantity."
+msgstr ""
+"ប្រើ «ស្តង់ដារ» ដើម្បីគុណរយៈពេលនឹងចំនួនឯកតាដែលផលិត។ ប្រើ «ថេរ» "
+"ដើម្បីអនុវត្តរយៈពេលកំណត់ម្តងសម្រាប់បរិមាណសរុបក្នុងផែនការ។"
+
+msgctxt "help:product.cost.plan.step_line,quantity:"
+msgid "Quantity of the plan product processed by the specified time."
+msgstr "បរិមាណផលិតផលក្នុងផែនការដែលបានដំណើរការក្នុងរយៈពេលកំណត់។"
+
+msgctxt "help:product.cost.plan.step_line,total_cost:"
+msgid "The cost of this operation for total plan's quantity."
+msgstr "ថ្លៃដើមនៃប្រតិបត្តិការនេះសម្រាប់បរិមាណសរុបក្នុងផែនការ។"
+
+msgctxt "help:product.cost.plan.step_line,unit_cost:"
+msgid "The cost of this operation for each unit of plan's product."
+msgstr "ថ្លៃដើមនៃប្រតិបត្តិការនេះសម្រាប់ផលិតផលមួយឯកតាក្នុងផែនការ។"
+
+msgctxt "model:ir.action,name:act_product_cost_plan"
+msgid "Product Cost Plan"
+msgstr "ផែនការថ្លៃដើមផលិតផល"
+
+msgctxt "model:ir.action,name:act_product_cost_plan_bom_line"
+msgid "Product Cost Plan BOM"
+msgstr "បញ្ជីសម្ភារៈ (BOM) នៃផែនការថ្លៃដើមផលិតផល"
+
+msgctxt "model:ir.action,name:act_product_cost_plan_cost"
+msgid "Plan Costs"
+msgstr "ថ្លៃដើមតាមផែនការ"
+
+msgctxt "model:ir.action,name:act_product_cost_plan_cost_type"
+msgid "Plan Cost Type"
+msgstr "ប្រភេទថ្លៃដើមតាមផែនការ"
+
+msgctxt "model:ir.action,name:act_product_cost_plan_product_line"
+msgid "Product Cost Plan Product Line"
+msgstr "បន្ទាត់ផលិតផលក្នុងផែនការថ្លៃដើម"
+
+msgctxt "model:ir.action,name:wizard_create_bom"
+msgid "Create BOM"
+msgstr "បង្កើតបញ្ជីសម្ភារៈ (BOM)"
+
+#, python-format
+msgctxt "model:ir.message,text:bom_already_exists"
+msgid "A bom already exists for cost plan \"%(cost_plan)s\"."
+msgstr "មានបញ្ជីសម្ភារៈ (BOM) សម្រាប់ផែនការថ្លៃដើម «%(cost_plan)s» រួចហើយ។"
+
+#, python-format
+msgctxt "model:ir.message,text:delete_system_cos"
+msgid ""
+"You can not delete cost \"%(cost)s\" from plan \"%(plan)s\" because it's "
+"managed by system."
+msgstr ""
+"មិនអាចលុបថ្លៃដើម «%(cost)s» ចេញពីផែនការ «%(plan)s» បានទេ "
+"ព្រោះវាត្រូវបានគ្រប់គ្រងដោយប្រព័ន្ធ។"
+
+#, python-format
+msgctxt "model:ir.message,text:lacks_the_product"
+msgid "The Cost Plan \"%(cost_plan)s\" lacks the product."
+msgstr "ផែនការថ្លៃដើម «%(cost_plan)s» ខ្វះផលិតផល។"
+
+#, python-format
+msgctxt "model:ir.message,text:msg_operation_line_quantity_uom_required"
+msgid ""
+"The operation line \"%(line)s\" requires a Quantity UoM for standard "
+"calculation."
+msgstr ""
+"បន្ទាត់ប្រតិបត្តិការ «%(line)s» "
+"តម្រូវឱ្យមានឯកតារង្វាស់បរិមាណសម្រាប់ការគណនាស្តង់ដារ។"
+
+#, python-format
+msgctxt "model:ir.message,text:msg_product_line_plan_parent"
+msgid "The line \"%(line)s\" can only set plan or parent, not both options."
+msgstr "បន្ទាត់ «%(line)s» អាចកំណត់ផែនការ ឬបន្ទាត់មេបានតែមួយប៉ុណ្ណោះ។"
+
+msgctxt "model:ir.message,text:msg_step_lines_missing_routing_information"
+msgid ""
+"You have step lines with not enough information to create a production "
+"routing. Ensure that the fields \"operation\", \"calculation\" and \"time\" "
+"are filled."
+msgstr ""
+"បន្ទាត់ជំហានខ្លះមានព័ត៌មានមិនគ្រប់គ្រាន់សម្រាប់បង្កើតផ្លូវផលិតកម្ម។ "
+"សូមបំពេញវាល «ប្រតិបត្តិការ» «ការគណនា» និង «ពេលវេលា»។"
+
+#, python-format
+msgctxt "model:ir.message,text:product_already_has_bom"
+msgid "Product \"%(product)s\" already has a BOM assigned."
+msgstr "ផលិតផល «%(product)s» មានបញ្ជីសម្ភារៈ (BOM) រួចហើយ។"
+
+msgctxt "model:ir.message,text:product_lines_will_be_removed"
+msgid "It will remove the existing Product Lines in this plan."
+msgstr "សកម្មភាពនេះនឹងលុបបន្ទាត់ផលិតផលដែលមានស្រាប់ក្នុងផែនការនេះ។"
+
+msgctxt "model:ir.model.button,string:plan_compute_button"
+msgid "Initialize Cost Plan"
+msgstr "ចាប់ផ្ដើមផែនការថ្លៃដើម"
+
+msgctxt "model:ir.sequence,name:sequence_product_cost_plan"
+msgid "Product Cost Plan"
+msgstr "ផែនការថ្លៃដើមផលិតផល"
+
+msgctxt "model:ir.sequence.type,name:sequence_type_product_cost_plan"
+msgid "Product Cost Plan"
+msgstr "ផែនការថ្លៃដើមផលិតផល"
+
+msgctxt "model:ir.ui.menu,name:menu_product_cost_plan"
+msgid "Product Cost Plan"
+msgstr "ផែនការថ្លៃដើមផលិតផល"
+
+msgctxt "model:ir.ui.menu,name:menu_product_cost_plan_cost_type"
+msgid "Plan Cost Type"
+msgstr "ប្រភេទថ្លៃដើមតាមផែនការ"
+
+msgctxt "model:product.cost.plan,string:"
+msgid "Product Cost Plan"
+msgstr "ផែនការថ្លៃដើមផលិតផល"
+
+msgctxt "model:product.cost.plan.bom_line,string:"
+msgid "Product Cost Plan Bom Line"
+msgstr "បន្ទាត់បញ្ជីសម្ភារៈក្នុងផែនការថ្លៃដើមផលិតផល"
+
+msgctxt "model:product.cost.plan.cost,string:"
+msgid "Product Cost Plan Cost"
+msgstr "ថ្លៃដើមក្នុងផែនការថ្លៃដើមផលិតផល"
+
+msgctxt "model:product.cost.plan.cost.type,name:operations"
+msgid "Operations"
+msgstr "ប្រតិបត្តិការ"
+
+msgctxt "model:product.cost.plan.cost.type,name:raw_materials"
+msgid "Raw materials"
+msgstr "វត្ថុធាតុដើម"
+
+msgctxt "model:product.cost.plan.cost.type,string:"
+msgid "Product Cost Plan Cost Type"
+msgstr "ប្រភេទថ្លៃដើមក្នុងផែនការថ្លៃដើមផលិតផល"
+
+msgctxt "model:product.cost.plan.create_bom.start,string:"
+msgid "Product Cost Plan Create Bom Start"
+msgstr "ចាប់ផ្ដើមបង្កើតបញ្ជីសម្ភារៈសម្រាប់ផែនការថ្លៃដើមផលិតផល"
+
+msgctxt "model:product.cost.plan.product_line,string:"
+msgid "Product Cost Plan Product Line"
+msgstr "បន្ទាត់ផលិតផលក្នុងផែនការថ្លៃដើម"
+
+msgctxt "model:product.cost.plan.step_line,string:"
+msgid "Product Cost Plan Step Line"
+msgstr "បន្ទាត់ជំហានក្នុងផែនការថ្លៃដើមផលិតផល"
+
+msgctxt "model:production.configuration.cost_plan,string:"
+msgid "Production Configuration Cost Plan"
+msgstr "ការកំណត់ផែនការថ្លៃដើមផលិតកម្ម"
+
+msgctxt "model:res.group,name:group_product_cost_plan"
+msgid "Product Cost Plan"
+msgstr "ផែនការថ្លៃដើមផលិតផល"
+
+msgctxt "model:res.group,name:group_product_cost_plan_admin"
+msgid "Product Cost Plan Administration"
+msgstr "ការគ្រប់គ្រងផែនការថ្លៃដើមផលិតផល"
+
+msgctxt "selection:product.cost.plan.step_line,calculation:"
+msgid "Fixed"
+msgstr "ថេរ"
+
+msgctxt "selection:product.cost.plan.step_line,calculation:"
+msgid "Standard"
+msgstr "ស្តង់ដារ"
+
+msgctxt "selection:product.cost.plan.step_line,cost_method:"
+msgid "Per Cycle"
+msgstr "ក្នុងមួយវដ្ត"
+
+msgctxt "selection:product.cost.plan.step_line,cost_method:"
+msgid "Per Hour"
+msgstr "ក្នុងមួយម៉ោង"
+
+msgctxt "view:product.cost.plan.bom_line:"
+msgid "Product Cost Plan BOM"
+msgstr "បញ្ជីសម្ភារៈ (BOM) នៃផែនការថ្លៃដើមផលិតផល"
+
+msgctxt "view:product.cost.plan.cost.type:"
+msgid "Plan Cost Type"
+msgstr "ប្រភេទថ្លៃដើមតាមផែនការ"
+
+msgctxt "view:product.cost.plan.cost:"
+msgid "Plan Cost"
+msgstr "ថ្លៃដើមតាមផែនការ"
+
+msgctxt "view:product.cost.plan.create_bom.start:"
+msgid "Create BOM"
+msgstr "បង្កើតបញ្ជីសម្ភារៈ (BOM)"
+
+msgctxt "view:product.cost.plan.product_line:"
+msgid "Product Cost Plan Product Line"
+msgstr "បន្ទាត់ផលិតផលក្នុងផែនការថ្លៃដើម"
+
+msgctxt "view:product.cost.plan:"
+msgid "BOM Configuration"
+msgstr "ការកំណត់បញ្ជីសម្ភារៈ (BOM)"
+
+msgctxt "view:product.cost.plan:"
+msgid "Costs"
+msgstr "ថ្លៃដើម"
+
+msgctxt "view:product.cost.plan:"
+msgid ""
+"It will modify the product's field loosing the current value. Are you sure?"
+msgstr ""
+"សកម្មភាពនេះនឹងកែប្រែវាលរបស់ផលិតផល ហើយតម្លៃបច្ចុប្បន្ននឹងបាត់។ "
+"តើអ្នកពិតជាចង់បន្តឬទេ?"
+
+msgctxt "view:product.cost.plan:"
+msgid "Notes"
+msgstr "កំណត់ចំណាំ"
+
+msgctxt "view:product.cost.plan:"
+msgid "Operations"
+msgstr "ប្រតិបត្តិការ"
+
+msgctxt "view:product.cost.plan:"
+msgid "Products"
+msgstr "ផលិតផល"
+
+msgctxt "view:product.cost.plan:"
+msgid "Update Product's Cost Price"
+msgstr "ធ្វើបច្ចុប្បន្នភាពថ្លៃដើមផលិតផល"
+
+msgctxt "wizard_button:product.cost.plan.create_bom,start,bom:"
+msgid "Ok"
+msgstr "យល់ព្រម"
+
+msgctxt "wizard_button:product.cost.plan.create_bom,start,end:"
+msgid "Cancel"
+msgstr "បោះបង់"
+
+msgctxt "field:product.cost.plan.product_line,uom_category:"
+msgid "UoM Category"
+msgstr "ប្រភេទឯកតារង្វាស់"
+
+msgctxt "field:product.cost.plan,products_tree:"
+msgid "Products"
+msgstr "ផលិតផល"
+
+msgctxt "model:product.cost.plan.bom_line,name:"
+msgid "Product Cost Plan BOM"
+msgstr "បញ្ជីសម្ភារៈ (BOM) នៃផែនការថ្លៃដើមផលិតផល"
+
+msgctxt "model:product.cost.plan.cost,name:"
+msgid "Plan Cost"
+msgstr "ថ្លៃដើមតាមផែនការ"
+
+msgctxt "model:product.cost.plan.cost.type,name:"
+msgid "Plan Cost Type"
+msgstr "ប្រភេទថ្លៃដើមតាមផែនការ"
+
+msgctxt "model:product.cost.plan.create_bom.start,name:"
+msgid "Create BOM Start"
+msgstr "ចាប់ផ្ដើមបង្កើតបញ្ជីសម្ភារៈ (BOM)"
+
+msgctxt "model:product.cost.plan,name:"
+msgid "Product Cost Plan"
+msgstr "ផែនការថ្លៃដើមផលិតផល"
+
+msgctxt "model:product.cost.plan.product_line,name:"
+msgid "Product Cost Plan Product Line"
+msgstr "បន្ទាត់ផលិតផលក្នុងផែនការថ្លៃដើម"
+
+msgctxt "model:production.configuration.cost_plan,name:"
+msgid "Production Configuration Cost Plan"
+msgstr "ការកំណត់ផែនការថ្លៃដើមផលិតកម្ម"
