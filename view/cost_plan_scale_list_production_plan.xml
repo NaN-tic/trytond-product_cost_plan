@@ -4,5 +4,6 @@
 <data>
     <xpath expr="/tree/field[@name='products_cost']" position="after">
         <field name="operations_cost"/>
+        <field name="operator_cost"/>
     </xpath>
 </data>

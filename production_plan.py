@@ -7,7 +7,7 @@ from trytond.i18n import gettext
 from trytond.model import ModelSQL, ModelView, fields
 from trytond.modules.product import price_digits, round_price
 from trytond.pool import Pool, PoolMeta
-from trytond.pyson import Bool, Eval, If
+from trytond.pyson import Bool, Equal, Eval, If
 
 _ZERO = Decimal(0)
 
@@ -37,8 +37,13 @@ class PlanOperationLine(ModelSQL, ModelView):
                 ()),
             ],
         depends=['work_center_category'])
-    cost_price = fields.Numeric('Cost Price', required=True,
-        digits=price_digits)
+    cost_price = fields.Numeric('Cost Price', digits=price_digits, states={
+            'required': Equal(Eval('cost_employeee', None), None),
+            })
+    cost_employeee = fields.Numeric('Employee Cost Price',
+        digits=price_digits, states={
+            'required': Equal(Eval('cost_price', None), None),
+            })
     calculation = fields.Selection([
             ('standard', 'Standard'),
             ('fixed', 'Fixed'),
@@ -52,7 +57,12 @@ class PlanOperationLine(ModelSQL, ModelView):
             ], 'Cost Method', required=True, states={
             'invisible': Eval('calculation') == 'fixed',
             }, depends=['calculation'])
-    time = fields.TimeDelta('Time', required=True)
+    time = fields.TimeDelta('Time', states={
+            'required': ~Equal(Eval('cost_price', None), None),
+            })
+    time_employee = fields.TimeDelta('Employee Time', states={
+            'required': ~Equal(Eval('cost_employeee', None), None),
+            })
     # TODO: What do we do with this field?
     quantity_digits = fields.Function(fields.Integer('Quantity Digits'),
         'on_change_with_quantity_digits')
@@ -115,16 +125,20 @@ class PlanOperationLine(ModelSQL, ModelView):
 
     def get_unit_cost(self, name=None):
         unit_cost = self.get_total_cost(1, round=False)
-        return round_price(unit_cost or _ZERO)
+        unit_cost += self.get_operator_total_cost(1, round=False)
+        return round_price(unit_cost)
 
     def get_total_cost(self, expected_quantity, round=True):
-        if not self.cost_price:
-            return _ZERO
-        if not self.plan or not expected_quantity:
-            return _ZERO
-        if self.calculation == 'standard' and not self.quantity:
-            return _ZERO
+        return self._get_total_cost(
+            expected_quantity, self.cost_price, self.time, round)
 
+    def get_operator_total_cost(self, expected_quantity, round=True):
+        return self._get_total_cost(
+            expected_quantity, self.cost_employeee, self.time_employee, round)
+
+    def _get_total_cost(self, expected_quantity, price, time, round):
+        if not price or not self.plan or not expected_quantity:
+            return _ZERO
         if self.calculation == 'standard':
             if not self.quantity:
                 return _ZERO
@@ -133,12 +147,12 @@ class PlanOperationLine(ModelSQL, ModelView):
             factor = Decimal(1)
 
         if self.cost_method == 'cycle':
-            total_cost = self.cost_price * factor
+            total_cost = price * factor
         else:
-            if not self.time:
+            if not time:
                 return _ZERO
-            hours = Decimal(str(self.time.total_seconds())) / Decimal('3600')
-            total_cost = hours * self.cost_price * factor
+            hours = Decimal(str(time.total_seconds())) / Decimal('3600')
+            total_cost = hours * price * factor
 
         if not round:
             return total_cost
@@ -218,9 +232,13 @@ class PlanScale(metaclass=PoolMeta):
             digits=price_digits),
         'get_operations_cost')
 
+    operator_cost = fields.Function(fields.Numeric('Operator Cost',
+            digits=price_digits),
+        'get_operator_cost')
+
     def get_cost_price(self, name=None):
         cost = super().get_cost_price(name)
-        return cost + self.operations_cost
+        return cost + self.operations_cost + self.operator_cost
 
     def get_list_price(self, name=None):
         list_price = super().get_list_price(name)
@@ -240,6 +258,13 @@ class PlanScale(metaclass=PoolMeta):
             for x in self.plan.operations)
         cost /= Decimal(str(self.quantity))
         return round_price(cost)
+
+    def get_operator_cost(self, name=None):
+        if not self.quantity or not self.plan:
+            return _ZERO
+        cost = sum((line.get_operator_total_cost(self.quantity, round=False)
+                for line in self.plan.operations), _ZERO)
+        return round_price(cost / Decimal(str(self.quantity)))
 
 
 class ProductBom(metaclass=PoolMeta):

@@ -198,6 +198,10 @@ msgctxt "field:product.cost.plan.scale,operations_cost:"
 msgid "Operations Cost"
 msgstr "Cost d'operacions"
 
+msgctxt "field:product.cost.plan.scale,operator_cost:"
+msgid "Operator Cost"
+msgstr "Cost de l'operari"
+
 msgctxt "field:product.cost.plan.scale,plan:"
 msgid "Plan"
 msgstr "Pla"
@@ -226,6 +230,10 @@ msgctxt "field:product.cost.plan.step_line,cost_method:"
 msgid "Cost Method"
 msgstr "Mètode de cost"
 
+msgctxt "field:product.cost.plan.step_line,cost_employeee:"
+msgid "Employee Cost Price"
+msgstr "Preu de cost de l'empleat"
+
 msgctxt "field:product.cost.plan.step_line,cost_price:"
 msgid "Cost Price"
 msgstr "Preu de cost"
@@ -253,6 +261,10 @@ msgstr "Dígits de la Quantitat"
 msgctxt "field:product.cost.plan.step_line,time:"
 msgid "Time"
 msgstr "Temps"
+
+msgctxt "field:product.cost.plan.step_line,time_employee:"
+msgid "Employee Time"
+msgstr "Temps de l'empleat"
 
 msgctxt "field:product.cost.plan.step_line,unit_cost:"
 msgid "Unit Cost"

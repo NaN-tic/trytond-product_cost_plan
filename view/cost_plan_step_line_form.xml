@@ -22,6 +22,10 @@
     <newline/>
     <label name="time"/>
     <field name="time"/>
+    <label name="cost_employeee"/>
+    <field name="cost_employeee"/>
+    <label name="time_employee"/>
+    <field name="time_employee"/>
     <label name="quantity"/>
     <field name="quantity"/>
     <label name="unit_cost"/>

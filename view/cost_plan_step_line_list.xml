@@ -10,6 +10,8 @@
     <field name="cost_method"/>
     <field name="cost_price"/>
     <field name="time"/>
+    <field name="cost_employeee"/>
+    <field name="time_employee"/>
     <field name="quantity"/>
     <field name="unit_cost"/>
 </tree>

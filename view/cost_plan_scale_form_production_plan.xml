@@ -5,5 +5,7 @@
     <xpath expr="/form/field[@name='products_cost']" position="after">
         <label name="operations_cost"/>
         <field name="operations_cost"/>
+        <label name="operator_cost"/>
+        <field name="operator_cost"/>
     </xpath>
 </data>
