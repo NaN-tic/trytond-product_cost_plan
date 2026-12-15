@@ -231,8 +231,8 @@ msgid "Cost Method"
 msgstr "Método de coste"
 
 msgctxt "field:product.cost.plan.step_line,cost_employeee:"
-msgid "Employee Cost Price"
-msgstr "Precio de coste del empleado"
+msgid "Cost Price (Employee)"
+msgstr "Precio de coste (Empleado)"
 
 msgctxt "field:product.cost.plan.step_line,cost_price:"
 msgid "Cost Price"
@@ -263,8 +263,8 @@ msgid "Time"
 msgstr "Tiempo"
 
 msgctxt "field:product.cost.plan.step_line,time_employee:"
-msgid "Employee Time"
-msgstr "Tiempo del empleado"
+msgid "Time (Employee)"
+msgstr "Tiempo (Empleado)"
 
 msgctxt "field:product.cost.plan.step_line,unit_cost:"
 msgid "Unit Cost"

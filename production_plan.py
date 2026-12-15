@@ -40,7 +40,7 @@ class PlanOperationLine(ModelSQL, ModelView):
     cost_price = fields.Numeric('Cost Price', digits=price_digits, states={
             'required': Equal(Eval('cost_employeee', None), None),
             })
-    cost_employeee = fields.Numeric('Employee Cost Price',
+    cost_employeee = fields.Numeric('Cost Price (Employee)',
         digits=price_digits, states={
             'required': Equal(Eval('cost_price', None), None),
             })
@@ -60,7 +60,7 @@ class PlanOperationLine(ModelSQL, ModelView):
     time = fields.TimeDelta('Time', states={
             'required': ~Equal(Eval('cost_price', None), None),
             })
-    time_employee = fields.TimeDelta('Employee Time', states={
+    time_employee = fields.TimeDelta('Time (Employee)', states={
             'required': ~Equal(Eval('cost_employeee', None), None),
             })
     # TODO: What do we do with this field?
