@@ -14,6 +14,7 @@
     <label name="bom"/>
     <field name="bom"/>
     <button name="compute" colspan="2"/>
+    <newline/>
     <label name="product_cost_price"/>
     <field name="product_cost_price"/>
     <label name="product_list_price"/>
