@@ -199,8 +199,8 @@ msgid "Operations Cost"
 msgstr "Cost d'operacions"
 
 msgctxt "field:product.cost.plan.scale,operator_cost:"
-msgid "Operator Cost"
-msgstr "Cost de l'operari"
+msgid "Employee Cost"
+msgstr "Cost de l'empleat"
 
 msgctxt "field:product.cost.plan.scale,plan:"
 msgid "Plan"

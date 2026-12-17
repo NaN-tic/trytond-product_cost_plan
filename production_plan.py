@@ -232,7 +232,7 @@ class PlanScale(metaclass=PoolMeta):
             digits=price_digits),
         'get_operations_cost')
 
-    operator_cost = fields.Function(fields.Numeric('Operator Cost',
+    operator_cost = fields.Function(fields.Numeric('Employee Cost',
             digits=price_digits),
         'get_operator_cost')
 
