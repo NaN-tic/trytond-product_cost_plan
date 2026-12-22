@@ -1,5 +1,6 @@
 # The COPYRIGHT file at the top level of this repository contains the full
 # copyright notices and license terms.
+from datetime import timedelta
 from decimal import Decimal
 
 from trytond.exceptions import UserError
@@ -179,21 +180,13 @@ class Plan(metaclass=PoolMeta):
         product_bom = super()._get_product_bom(bom)
         if self.operations:
             self._check_routing_step_lines()
-            product_bom.routing = self._create_routing(
-                bom.name, bom, self._get_current_routing())
+            product_bom.routing = self._create_routing(bom.name, bom)
         return product_bom
-
-    def _get_current_routing(self):
-        if self.product and self.bom:
-            routings = {line.routing for line in self.product.boms
-                if line.bom == self.bom and line.routing}
-            if len(routings) == 1:
-                return routings.pop()
 
     def _check_routing_step_lines(self):
         for step_line in self.operations:
             if not (step_line.operation and step_line.calculation
-                    and step_line.time
+                    and self._has_routing_step_time(step_line)
                     and (step_line.calculation == 'fixed'
                         or (step_line.quantity and step_line.quantity > 0))):
                 raise UserError(gettext(
@@ -201,9 +194,11 @@ class Plan(metaclass=PoolMeta):
                         'msg_step_lines_missing_routing_information',
                         plan=self.rec_name))
 
-    def _create_routing(self, name, bom, routing=None):
+    def _has_routing_step_time(self, step_line):
+        return bool(step_line.time)
+
+    def _create_routing(self, name, bom):
         pool = Pool()
-        Routing = pool.get('production.routing')
         RoutingBOM = pool.get('production.routing-production.bom')
         Uom = pool.get('product.uom')
 
@@ -212,26 +207,26 @@ class Plan(metaclass=PoolMeta):
             for output in bom.outputs if output.product == self.product)
         steps = [self._get_routing_step(line, quantity)
             for line in self.operations]
-        if (not routing or len(routing.steps) != len(steps)
-                or not all(self._routing_step_matches(step, values)
-                    for step, values in zip(routing.steps, steps))):
-            routing, = Routing.create([{
-                        'name': name,
-                        'steps': [('create', steps)],
-                        }])
+        routing = self._get_routing(name, steps)
         RoutingBOM.create([{
                     'routing': routing.id,
                     'bom': bom.id,
                     }])
         return routing
 
-    def _routing_step_matches(self, step, values):
-        return (step.operation.id == values['operation']
-            and step.calculation == values['calculation']
-            and step.time == values['time'])
+    def _get_routing(self, name, steps, **values):
+        pool = Pool()
+        Routing = pool.get('production.routing')
+
+        routing, = Routing.create([{
+                    'name': name,
+                    'steps': [('create', steps)],
+                    **values,
+                    }])
+        return routing
 
     def _get_routing_step(self, step_line, quantity):
-        time = step_line.time
+        time = step_line.time or timedelta()
         if step_line.calculation == 'standard':
             time *= quantity / step_line.quantity
         return {

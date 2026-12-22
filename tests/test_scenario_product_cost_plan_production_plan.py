@@ -221,13 +221,14 @@ class Test(unittest.TestCase):
         original_bom = plan2.bom
         recreate_bom(plan2)
         self.assertNotEqual(plan2.bom, original_bom)
-        self.assertEqual(list(plan2.bom.routings), [routing])
+        recreated_routing, = plan2.bom.routings
+        self.assertNotEqual(recreated_routing, routing)
 
         plan2.operations[1].time = timedelta(minutes=45)
         plan2.save()
         recreate_bom(plan2)
         new_routing, = plan2.bom.routings
-        self.assertNotEqual(new_routing, routing)
+        self.assertNotEqual(new_routing, recreated_routing)
         self.assertEqual(new_routing.steps[1].time, timedelta(minutes=45))
         routing.reload()
         self.assertEqual(routing.steps[1].time, timedelta(minutes=30))
@@ -250,4 +251,5 @@ class Test(unittest.TestCase):
         recreate_bom(plan3)
         second_routing, = plan3.bom.routings
         recreate_bom(plan3)
-        self.assertEqual(list(plan3.bom.routings), [second_routing])
+        recreated_routing, = plan3.bom.routings
+        self.assertNotEqual(recreated_routing, second_routing)
