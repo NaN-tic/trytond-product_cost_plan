@@ -19,8 +19,6 @@ class Test(unittest.TestCase):
 
     def test(self):
 
-        # Imports
-
         # Install product_cost_plan Module
         config = activate_modules('product_cost_plan')
 
@@ -56,7 +54,6 @@ class Test(unittest.TestCase):
         template.default_uom = unit
         template.type = 'goods'
         template.list_price = Decimal(30)
-        template.cost_price = Decimal(0)
         template.save()
         product2, = template.products
         template = ProductTemplate()
@@ -65,7 +62,6 @@ class Test(unittest.TestCase):
         template.default_uom = unit
         template.type = 'goods'
         template.list_price = Decimal(15)
-        template.cost_price = Decimal(0)
         template.save()
         product3, = template.products
 
@@ -145,10 +141,11 @@ class Test(unittest.TestCase):
         # Create a cost plan from BoM without child BoMs
         CostPlan = Model.get('product.cost.plan')
         plan = CostPlan()
-        plan.number = '1'
         plan.product = product
         self.assertEqual(plan.bom, bom)
         plan.quantity = 1
+        plan.scales.clear()
+        plan.scales.new(quantity=1, uom=plan.uom)
         plan.save()
         plan.click('compute')
         plan.reload()
@@ -169,41 +166,46 @@ class Test(unittest.TestCase):
             ('product', '=', componentB.id),
         ], limit=1)
         self.assertEqual(len(cB), 0)
-        cost, = plan.costs
-        self.assertEqual(cost.rec_name, 'Raw materials')
-        self.assertEqual(plan.cost_price, Decimal('17.5'))
-        self.assertEqual(cost.cost, Decimal('17.5'))
+        self.assertEqual(plan.products_cost, Decimal('17.50'))
+        scale, = plan.scales
+        self.assertEqual(scale.products_cost, Decimal('17.50'))
+        self.assertEqual(scale.additional_cost, Decimal(0))
+        self.assertEqual(scale.cost_price, Decimal('17.50'))
 
-        # Create a manual cost and test total cost is updated
+        # Additional costs are distributed over the selected scale.
         CostType = Model.get('product.cost.plan.cost.type')
-        Cost = Model.get('product.cost.plan.cost')
-        costtype = CostType(name='Manual')
-        costtype.save()
-        cost = Cost()
-        cost.type = costtype
-        cost.cost = Decimal('25.0')
-        plan.costs.append(cost)
+        manual = CostType(name='Manual')
+        manual.save()
+        plan.additional_costs.new(type=manual, calculation='standard',
+            cost=Decimal('25'))
         plan.save()
         plan.reload()
-        self.assertEqual(plan.cost_price, Decimal('42.5000'))
+        scale, = plan.scales
+        self.assertEqual(scale.additional_cost, Decimal('25'))
+        self.assertEqual(scale.cost_price, Decimal('42.50'))
 
-        # Duplicate cost plan and change plan's product
-        plan2_id, = CostPlan.copy([plan.id], config.context)
-        plan2 = CostPlan(plan2_id)
-        self.assertEqual(plan2.bom, None)
+        # Duplicate the plan with its scale and additional costs.
+        plan2, = plan.duplicate()
+        self.assertIsNone(plan2.bom)
         plan2.product = product2
         plan2.save()
         self.assertEqual(len(plan2.products), 2)
+        cost, = plan2.additional_costs
+        self.assertEqual(cost.type, manual)
+        scale, = plan2.scales
+        self.assertEqual(scale.plan, plan2)
+        self.assertEqual(scale.cost_price, Decimal('42.50'))
 
-        # Update product's cost price
-        self.assertEqual(plan2.cost_price, Decimal('42.5000'))
-        self.assertEqual(product2.template.cost_price, Decimal('0'))
-        plan2.click('update_product_cost_price')
+        # Update the variant from its scale.
+        self.assertEqual(product2.cost_price, Decimal(0))
+        scale.click('update_product_cost_price')
         product2.reload()
-        self.assertEqual(product2.template.cost_price, Decimal('42.5000'))
+        self.assertEqual(product2.cost_price, Decimal('42.50'))
 
-        # Create BoM from cost plan
+        # A single scale must also be selected explicitly.
         create_bom = Wizard('product.cost.plan.create_bom', [plan2])
+        self.assertIsNone(create_bom.form.scale)
+        create_bom.form.scale = scale
         create_bom.execute('bom')
         plan2.reload()
         self.assertNotEqual(plan2.bom, None)
@@ -225,12 +227,16 @@ class Test(unittest.TestCase):
         plan3 = CostPlan()
         plan3.product = product3
         self.assertEqual(plan3.uom.symbol, 'u')
-        plan3.bom
+        self.assertIsNone(plan3.bom)
         plan3.quantity = 2
+        plan3.scales.clear()
+        plan3.scales.new(quantity=2, uom=plan3.uom)
+        plan3.scales.new(quantity=6, uom=plan3.uom)
         plan3.click('compute')
         plan3.reload()
         self.assertEqual(len(plan3.products), 0)
-        self.assertEqual(len(plan3.costs), 1)
+        self.assertFalse(plan3.additional_costs)
+        self.assertEqual(plan3.products_cost, Decimal(0))
         product_line = plan3.products.new()
         product_line.product = component1
         self.assertEqual(product_line.cost_price, Decimal('2'))
@@ -252,13 +258,21 @@ class Test(unittest.TestCase):
         product_line2, = product_line.children
         self.assertEqual(product_line2.unit_cost, Decimal('1.26'))
         self.assertEqual(product_line2.total_cost, Decimal('2.52'))
-        cost, = plan3.costs
-        self.assertEqual(cost.rec_name, 'Raw materials')
-        self.assertEqual(cost.cost, Decimal('15.2600'))
-        self.assertEqual(plan3.cost_price, Decimal('15.2600'))
+        self.assertEqual(plan3.products_cost, Decimal('15.26'))
+        plan3.additional_costs.new(type=manual, calculation='standard',
+            cost=Decimal('12'))
+        plan3.save()
+        plan3.reload()
+        scales = {s.quantity: s for s in plan3.scales}
+        self.assertEqual(scales[2].additional_cost, Decimal('6'))
+        self.assertEqual(scales[2].cost_price, Decimal('21.26'))
+        self.assertEqual(scales[6].additional_cost, Decimal('2'))
+        self.assertEqual(scales[6].cost_price, Decimal('17.26'))
 
-        # Create BoM from Cost Plan
+        # Scale the parent and child inputs once for six units.
         create_bom = Wizard('product.cost.plan.create_bom', [plan3])
+        self.assertIsNone(create_bom.form.scale)
+        create_bom.form.scale = scales[6]
         create_bom.execute('bom')
         plan3.reload()
         product3.reload()
@@ -266,8 +280,8 @@ class Test(unittest.TestCase):
         self.assertEqual(len(plan3.bom.inputs), 2)
         self.assertEqual(
             sorted([(i.quantity, i.product.rec_name, i.unit.symbol)
-                    for i in plan3.bom.inputs]), [(14.0, 'component 1', 'm'),
-                                                  (56.0, 'component 2', 'cm')])
+                    for i in plan3.bom.inputs]), [(42.0, 'component 1', 'm'),
+                                                  (168.0, 'component 2', 'cm')])
         self.assertEqual(len(plan3.bom.outputs), 1)
         self.assertEqual(plan3.bom.outputs[0].product, product3)
-        self.assertEqual(plan3.bom.outputs[0].quantity, 2.0)
+        self.assertEqual(plan3.bom.outputs[0].quantity, 6.0)

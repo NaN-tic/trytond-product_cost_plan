@@ -175,53 +175,69 @@ class Plan(metaclass=PoolMeta):
     def default_operations_cost_margin():
         return 0.0
 
-    def create_bom(self, name):
+    def _get_product_bom(self, bom):
+        product_bom = super()._get_product_bom(bom)
         if self.operations:
             self._check_routing_step_lines()
-        bom = super().create_bom(name)
-        if self.operations:
-            self._create_routing(name, bom)
-        return bom
+            product_bom.routing = self._create_routing(
+                bom.name, bom, self._get_current_routing())
+        return product_bom
+
+    def _get_current_routing(self):
+        if self.product and self.bom:
+            routings = {line.routing for line in self.product.boms
+                if line.bom == self.bom and line.routing}
+            if len(routings) == 1:
+                return routings.pop()
 
     def _check_routing_step_lines(self):
         for step_line in self.operations:
             if not (step_line.operation and step_line.calculation
-                    and step_line.time):
+                    and step_line.time
+                    and (step_line.calculation == 'fixed'
+                        or (step_line.quantity and step_line.quantity > 0))):
                 raise UserError(gettext(
                         'product_cost_plan.'
                         'msg_step_lines_missing_routing_information',
                         plan=self.rec_name))
 
-    def _create_routing(self, name, bom):
+    def _create_routing(self, name, bom, routing=None):
         pool = Pool()
-        ProductBOM = pool.get('product.product-production.bom')
         Routing = pool.get('production.routing')
         RoutingBOM = pool.get('production.routing-production.bom')
+        Uom = pool.get('product.uom')
 
-        routing, = Routing.create([{
-                    'name': name,
-                    'steps': [('create', [self._get_routing_step(step_line)
-                                for step_line in self.operations])],
-                    }])
+        quantity = sum(Uom.compute_qty(
+                output.unit, output.quantity, self.uom, round=False)
+            for output in bom.outputs if output.product == self.product)
+        steps = [self._get_routing_step(line, quantity)
+            for line in self.operations]
+        if (not routing or len(routing.steps) != len(steps)
+                or not all(self._routing_step_matches(step, values)
+                    for step, values in zip(routing.steps, steps))):
+            routing, = Routing.create([{
+                        'name': name,
+                        'steps': [('create', steps)],
+                        }])
         RoutingBOM.create([{
                     'routing': routing.id,
                     'bom': bom.id,
                     }])
-        product_boms = ProductBOM.search([
-                ('product', '=', self.product.id),
-                ('bom', '=', bom.id),
-                ], limit=1)
-        if product_boms:
-            ProductBOM.write(product_boms, {
-                    'routing': routing.id,
-                    })
         return routing
 
-    def _get_routing_step(self, step_line):
+    def _routing_step_matches(self, step, values):
+        return (step.operation.id == values['operation']
+            and step.calculation == values['calculation']
+            and step.time == values['time'])
+
+    def _get_routing_step(self, step_line, quantity):
+        time = step_line.time
+        if step_line.calculation == 'standard':
+            time *= quantity / step_line.quantity
         return {
             'operation': step_line.operation.id,
             'calculation': step_line.calculation,
-            'time': step_line.time,
+            'time': time,
             }
 
 
@@ -250,14 +266,6 @@ class PlanScale(metaclass=PoolMeta):
             return Decimal(0)
         margin = Decimal(str(self.plan.operations_cost_margin or 0))
         return round_price(self.operations_cost * margin)
-
-    def _get_plan_quantity(self):
-        pool = Pool()
-        Uom = pool.get('product.uom')
-        if not (self.quantity and self.plan and self.uom and self.plan.uom):
-            return 0
-        return Uom.compute_qty(
-            self.uom, self.quantity, self.plan.uom, round=False)
 
     def get_operations_cost(self, name=None):
         quantity = self._get_plan_quantity()

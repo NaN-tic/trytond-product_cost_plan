@@ -34,7 +34,9 @@ class Plan(DeactivableMixin, ModelSQL, ModelView):
     # WARNING: When using scales, a scale quantity that is not a multiple of
     # the plan quantity (in the same UoM) may cause calculation errors.
     quantity = fields.Float('Quantity', digits=UOM_DIGITS,
-        required=True)
+        required=True, domain=[
+            ('quantity', '>', 0),
+            ])
     uom = fields.Many2One('product.uom', 'UoM', required=True, domain=[
             If(Bool(Eval('product')),
                 ('category', '=', Eval('product_uom_category')),
@@ -295,10 +297,9 @@ class Plan(DeactivableMixin, ModelSQL, ModelView):
             'cost_price': round_price(cost_price),
             }
 
-    def create_bom(self, name):
+    def create_bom(self, name, scale):
         pool = Pool()
         BOM = pool.get('production.bom')
-        ProductBOM = pool.get('product.product-production.bom')
         Warning = pool.get('res.user.warning')
         key = 'not_product_%s' % self.id,
         if not self.product and Warning.check(key):
@@ -313,35 +314,30 @@ class Plan(DeactivableMixin, ModelSQL, ModelView):
 
         bom = BOM()
         bom.name = name
-        bom.inputs = self._get_bom_inputs()
-        bom.outputs = self._get_bom_outputs()
+        factor = scale._get_plan_quantity() / self.quantity
+        bom.inputs = self._get_bom_inputs(factor)
+        bom.outputs = self._get_bom_outputs(scale)
         bom.save()
+        product_bom = self._get_product_bom(bom)
+        product_bom.save()
         self.bom = bom
         self.save()
-
-        if self.product.boms:
-            # TODO: create new bom to allow diferent "versions"?
-            product_bom = self.product.boms[0]
-            key = 'product_already_has_bom%s' % self.id
-            if product_bom.bom and Warning.check(key):
-                raise UserWarning(key,
-                    gettext('product_cost_plan.product_already_has_bom',
-                    product=self.product.rec_name))
-        else:
-            product_bom = ProductBOM()
-        product_bom.product = self.product
-        product_bom.bom = bom
-        product_bom.save()
         return bom
 
-    def _get_bom_outputs(self):
-        BOMOutput = Pool().get('production.bom.output')
+    def _get_product_bom(self, bom):
+        pool = Pool()
+        ProductBOM = pool.get('product.product-production.bom')
+        return ProductBOM(product=self.product, bom=bom)
+
+    def _get_bom_outputs(self, scale):
+        pool = Pool()
+        BOMOutput = pool.get('production.bom.output')
         outputs = []
         if self.product:
             output = BOMOutput()
             output.product = self.product
-            output.unit = self.uom
-            output.quantity = self.quantity
+            output.unit = scale.uom
+            output.quantity = scale.quantity
             outputs.append(output)
         return outputs
 
@@ -354,7 +350,7 @@ class Plan(DeactivableMixin, ModelSQL, ModelView):
             lines += cls.get_all_inputs(line.children)
         return list(set(lines))
 
-    def _get_bom_inputs(self):
+    def _get_bom_inputs(self, factor):
         pool = Pool()
         Uom = pool.get('product.uom')
         Plan = pool.get('product.cost.plan')
@@ -370,12 +366,15 @@ class Plan(DeactivableMixin, ModelSQL, ModelView):
                 continue
             existing = inputs[input_.product.id]
             existing.quantity += Uom.compute_qty(input_.unit, input_.quantity,
-                existing.uom)
+                existing.unit, round=False)
+        for input_ in inputs.values():
+            input_.quantity = input_._compute_quantity(factor, input_.unit.ceil)
         return list(inputs.values())
 
     def _get_input_line(self, line):
         'Return the BOM Input line for a product line'
-        BOMInput = Pool().get('production.bom.input')
+        pool = Pool()
+        BOMInput = pool.get('production.bom.input')
         input_ = BOMInput()
         input_.product = line.product
         input_.unit = line.uom
@@ -384,8 +383,7 @@ class Plan(DeactivableMixin, ModelSQL, ModelView):
             input_.party_stock = line.party_stock
         parent_line = line.parent
         while parent_line:
-            input_.quantity = input_.unit.round(input_.quantity *
-                parent_line.quantity)
+            input_.quantity *= parent_line.quantity
             parent_line = parent_line.parent
         return input_
 
@@ -431,7 +429,7 @@ class PlanScale(ModelSQL, ModelView):
         ondelete='CASCADE')
     quantity = fields.Float('Quantity', digits=UOM_DIGITS,
         required=True, domain=[
-            ('quantity', '>=', 0),
+            ('quantity', '>', 0),
             ])
     uom = fields.Many2One('product.uom', 'UoM', required=True, domain=[
             If(Bool(Eval('_parent_plan', {}).get('product_uom_category')),
@@ -466,6 +464,21 @@ class PlanScale(ModelSQL, ModelView):
     @fields.depends('uom')
     def on_change_with_uom_digits(self, name=None):
         return self.uom.digits if self.uom else 2
+
+    def get_rec_name(self, name):
+        pool = Pool()
+        Lang = pool.get('ir.lang')
+        quantity = Lang.get().format_number_symbol(
+            self.quantity, self.uom, digits=self.uom.digits)
+        return f"{quantity} @ {self.plan.name}"
+
+    def _get_plan_quantity(self):
+        pool = Pool()
+        Uom = pool.get('product.uom')
+        if not (self.quantity and self.plan and self.uom and self.plan.uom):
+            return 0
+        return Uom.compute_qty(
+            self.uom, self.quantity, self.plan.uom, round=False)
 
     def get_products_cost(self, name=None):
         pool = Pool()
@@ -785,6 +798,11 @@ class CreateBomStart(ModelView):
     __name__ = 'product.cost.plan.create_bom.start'
 
     name = fields.Char('Name', required=True)
+    plan = fields.Many2One('product.cost.plan', 'Cost Plan', required=True)
+    scale = fields.Many2One('product.cost.plan.scale', 'Scale', required=True,
+        domain=[
+            ('plan', '=', Eval('plan')),
+            ])
 
 
 class CreateBom(Wizard):
@@ -799,16 +817,19 @@ class CreateBom(Wizard):
     bom = StateAction('production.act_bom_list')
 
     def default_start(self, fields):
-        CostPlan = Pool().get('product.cost.plan')
+        pool = Pool()
+        CostPlan = pool.get('product.cost.plan')
         plan = CostPlan(Transaction().context.get('active_id'))
         return {
             'name': plan.rec_name,
+            'plan': plan.id,
             }
 
     def do_bom(self, action):
-        CostPlan = Pool().get('product.cost.plan')
+        pool = Pool()
+        CostPlan = pool.get('product.cost.plan')
         plan = CostPlan(Transaction().context.get('active_id'))
-        bom = plan.create_bom(self.start.name)
+        bom = plan.create_bom(self.start.name, self.start.scale)
         data = {
             'res_id': [bom.id]
             }
