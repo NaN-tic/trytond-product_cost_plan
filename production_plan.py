@@ -251,18 +251,27 @@ class PlanScale(metaclass=PoolMeta):
         margin = Decimal(str(self.plan.operations_cost_margin or 0))
         return round_price(self.operations_cost * margin)
 
+    def _get_plan_quantity(self):
+        pool = Pool()
+        Uom = pool.get('product.uom')
+        if not (self.quantity and self.plan and self.uom and self.plan.uom):
+            return 0
+        return Uom.compute_qty(
+            self.uom, self.quantity, self.plan.uom, round=False)
+
     def get_operations_cost(self, name=None):
-        if not self.quantity or not self.plan:
-            return Decimal(0)
-        cost = sum(x.get_total_cost(self.quantity, round=False)
-            for x in self.plan.operations)
-        cost /= Decimal(str(self.quantity))
-        return round_price(cost)
+        quantity = self._get_plan_quantity()
+        if not quantity:
+            return _ZERO
+        cost = sum((line.get_total_cost(quantity, round=False)
+                for line in self.plan.operations), _ZERO)
+        return round_price(cost / Decimal(str(self.quantity)))
 
     def get_operator_cost(self, name=None):
-        if not self.quantity or not self.plan:
+        quantity = self._get_plan_quantity()
+        if not quantity:
             return _ZERO
-        cost = sum((line.get_operator_total_cost(self.quantity, round=False)
+        cost = sum((line.get_operator_total_cost(quantity, round=False)
                 for line in self.plan.operations), _ZERO)
         return round_price(cost / Decimal(str(self.quantity)))
 
