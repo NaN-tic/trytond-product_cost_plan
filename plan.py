@@ -368,7 +368,7 @@ class Plan(DeactivableMixin, ModelSQL, ModelView):
             existing.quantity += Uom.compute_qty(input_.unit, input_.quantity,
                 existing.unit, round=False)
         for input_ in inputs.values():
-            input_.quantity = input_._compute_quantity(factor, input_.unit.ceil)
+            input_.quantity = input_.compute_quantity(factor)
         return list(inputs.values())
 
     def _get_input_line(self, line):
