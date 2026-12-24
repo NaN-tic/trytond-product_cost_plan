@@ -1,5 +1,6 @@
 # The COPYRIGHT file at the top level of this repository contains the full
 # copyright notices and license terms.
+from datetime import timedelta
 from decimal import Decimal
 
 from trytond.exceptions import UserError
@@ -7,7 +8,7 @@ from trytond.i18n import gettext
 from trytond.model import ModelSQL, ModelView, fields
 from trytond.modules.product import price_digits, round_price
 from trytond.pool import Pool, PoolMeta
-from trytond.pyson import Bool, Eval, If
+from trytond.pyson import Bool, Equal, Eval, If
 
 _ZERO = Decimal(0)
 
@@ -37,8 +38,13 @@ class PlanOperationLine(ModelSQL, ModelView):
                 ()),
             ],
         depends=['work_center_category'])
-    cost_price = fields.Numeric('Cost Price', required=True,
-        digits=price_digits)
+    cost_price = fields.Numeric('Cost Price', digits=price_digits, states={
+            'required': Equal(Eval('cost_employeee', None), None),
+            })
+    cost_employeee = fields.Numeric('Cost Price (Employee)',
+        digits=price_digits, states={
+            'required': Equal(Eval('cost_price', None), None),
+            })
     calculation = fields.Selection([
             ('standard', 'Standard'),
             ('fixed', 'Fixed'),
@@ -52,7 +58,13 @@ class PlanOperationLine(ModelSQL, ModelView):
             ], 'Cost Method', required=True, states={
             'invisible': Eval('calculation') == 'fixed',
             }, depends=['calculation'])
-    time = fields.TimeDelta('Time', required=True)
+    time = fields.TimeDelta('Time', states={
+            'required': ~Equal(Eval('cost_price', None), None),
+            })
+    time_employee = fields.TimeDelta('Time (Employee)', states={
+            'required': ~Equal(Eval('cost_employeee', None), None),
+            })
+    # TODO: What do we do with this field?
     quantity_digits = fields.Function(fields.Integer('Quantity Digits'),
         'on_change_with_quantity_digits')
     quantity = fields.Float('Quantity',
@@ -68,10 +80,6 @@ class PlanOperationLine(ModelSQL, ModelView):
             help="The cost of this operation for each unit of plan's "
             "product."),
         'get_unit_cost')
-    total_cost = fields.Function(fields.Numeric('Total Cost',
-            digits=price_digits,
-            help="The cost of this operation for total plan's quantity."),
-        'get_total_cost')
 
     @staticmethod
     def default_calculation():
@@ -117,33 +125,35 @@ class PlanOperationLine(ModelSQL, ModelView):
                 self.cost_price = self.work_center.cost_price
 
     def get_unit_cost(self, name=None):
-        unit_cost = self.get_total_cost(None, round=False)
-        if unit_cost and self.plan and self.plan.quantity:
-            unit_cost /= Decimal(str(self.plan.quantity))
-        return round_price(unit_cost or _ZERO)
+        unit_cost = self.get_total_cost(1, round=False)
+        unit_cost += self.get_operator_total_cost(1, round=False)
+        return round_price(unit_cost)
 
-    def get_total_cost(self, name=None, round=True):
-        if not self.cost_price:
-            return _ZERO
-        if not self.plan or not self.plan.quantity:
-            return _ZERO
-        if self.calculation == 'standard' and not self.quantity:
-            return _ZERO
+    def get_total_cost(self, expected_quantity, round=True):
+        return self._get_total_cost(
+            expected_quantity, self.cost_price, self.time, round)
 
+    def get_operator_total_cost(self, expected_quantity, round=True):
+        return self._get_total_cost(
+            expected_quantity, self.cost_employeee, self.time_employee, round)
+
+    def _get_total_cost(self, expected_quantity, price, time, round):
+        if not price or not self.plan or not expected_quantity:
+            return _ZERO
         if self.calculation == 'standard':
             if not self.quantity:
                 return _ZERO
-            factor = Decimal(str(self.plan.quantity / self.quantity))
+            factor = Decimal(str(expected_quantity / self.quantity))
         else:
             factor = Decimal(1)
 
         if self.cost_method == 'cycle':
-            total_cost = self.cost_price * factor
+            total_cost = price * factor
         else:
-            if not self.time:
+            if not time:
                 return _ZERO
-            hours = Decimal(str(self.time.total_seconds())) / Decimal('3600')
-            total_cost = hours * self.cost_price * factor
+            hours = Decimal(str(time.total_seconds())) / Decimal('3600')
+            total_cost = hours * price * factor
 
         if not round:
             return total_cost
@@ -159,65 +169,114 @@ class Plan(metaclass=PoolMeta):
 
     operations = fields.One2Many('product.cost.plan.step_line', 'plan',
         'Operations')
-    operations_cost = fields.Function(fields.Numeric('Operations Cost',
-            digits=price_digits),
-        'get_operations_cost')
+    operations_cost_margin = fields.Float('Operations Cost Margin %',
+        digits=price_digits, required=True)
 
-    def create_bom(self, name):
+    @staticmethod
+    def default_operations_cost_margin():
+        return 0.0
+
+    def _get_product_bom(self, bom):
+        product_bom = super()._get_product_bom(bom)
         if self.operations:
             self._check_routing_step_lines()
-        bom = super().create_bom(name)
-        if self.operations:
-            self._create_routing(name, bom)
-        return bom
-
-    def get_operations_cost(self, name):
-        if not self.quantity:
-            return Decimal(0)
-        cost = sum(o.get_total_cost(None, round=False) for o in self.operations)
-        cost /= Decimal(str(self.quantity))
-        return round_price(cost)
+            product_bom.routing = self._create_routing(bom.name, bom)
+        return product_bom
 
     def _check_routing_step_lines(self):
         for step_line in self.operations:
             if not (step_line.operation and step_line.calculation
-                    and step_line.time):
+                    and self._has_routing_step_time(step_line)
+                    and (step_line.calculation == 'fixed'
+                        or (step_line.quantity and step_line.quantity > 0))):
                 raise UserError(gettext(
                         'product_cost_plan.'
                         'msg_step_lines_missing_routing_information',
                         plan=self.rec_name))
 
+    def _has_routing_step_time(self, step_line):
+        return bool(step_line.time)
+
     def _create_routing(self, name, bom):
         pool = Pool()
-        ProductBOM = pool.get('product.product-production.bom')
-        Routing = pool.get('production.routing')
         RoutingBOM = pool.get('production.routing-production.bom')
+        Uom = pool.get('product.uom')
 
-        routing, = Routing.create([{
-                    'name': name,
-                    'steps': [('create', [self._get_routing_step(step_line)
-                                for step_line in self.operations])],
-                    }])
+        quantity = sum(Uom.compute_qty(
+                output.unit, output.quantity, self.uom, round=False)
+            for output in bom.outputs if output.product == self.product)
+        steps = [self._get_routing_step(line, quantity)
+            for line in self.operations]
+        routing = self._get_routing(name, steps)
         RoutingBOM.create([{
                     'routing': routing.id,
                     'bom': bom.id,
                     }])
-        product_boms = ProductBOM.search([
-                ('product', '=', self.product.id),
-                ('bom', '=', bom.id),
-                ], limit=1)
-        if product_boms:
-            ProductBOM.write(product_boms, {
-                    'routing': routing.id,
-                    })
         return routing
 
-    def _get_routing_step(self, step_line):
+    def _get_routing(self, name, steps, **values):
+        pool = Pool()
+        Routing = pool.get('production.routing')
+
+        routing, = Routing.create([{
+                    'name': name,
+                    'steps': [('create', steps)],
+                    **values,
+                    }])
+        return routing
+
+    def _get_routing_step(self, step_line, quantity):
+        time = step_line.time or timedelta()
+        if step_line.calculation == 'standard':
+            time *= quantity / step_line.quantity
         return {
             'operation': step_line.operation.id,
             'calculation': step_line.calculation,
-            'time': step_line.time,
+            'time': time,
             }
+
+
+class PlanScale(metaclass=PoolMeta):
+    __name__ = 'product.cost.plan.scale'
+
+    operations_cost = fields.Function(fields.Numeric('Operations Cost',
+            digits=price_digits),
+        'get_operations_cost')
+
+    operator_cost = fields.Function(fields.Numeric('Employee Cost',
+            digits=price_digits),
+        'get_operator_cost')
+
+    def get_cost_price(self, name=None):
+        cost = super().get_cost_price(name)
+        return cost + self.operations_cost + self.operator_cost
+
+    def get_list_price(self, name=None):
+        list_price = super().get_list_price(name)
+        list_price += self.get_operations_cost_margin()
+        return list_price
+
+    def get_operations_cost_margin(self):
+        if not self.plan:
+            return Decimal(0)
+        margin = Decimal(str(self.plan.operations_cost_margin or 0))
+        return round_price(self.operations_cost * margin)
+
+    def get_operations_cost(self, name=None):
+        quantity = self._get_plan_quantity()
+        if not quantity:
+            return _ZERO
+        cost = sum((line.get_total_cost(quantity, round=False)
+                for line in self.plan.operations), _ZERO)
+        return round_price(cost / Decimal(str(self.quantity)))
+
+    def get_operator_cost(self, name=None):
+        quantity = self._get_plan_quantity()
+        if not quantity:
+            return _ZERO
+        cost = sum((line.get_operator_total_cost(quantity, round=False)
+                for line in self.plan.operations), _ZERO)
+        return round_price(cost / Decimal(str(self.quantity)))
 
 
 class ProductBom(metaclass=PoolMeta):
