@@ -479,6 +479,22 @@ class PlanBOM(ModelSQL, ModelView):
             ('output_products', '=', Eval('product', 0)),
             ])
 
+    def get_rec_name(self, name):
+        parts = []
+        if self.product:
+            parts.append(self.product.rec_name)
+        if self.plan:
+            parts.append(self.plan.rec_name)
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        operator = 'AND' if clause[1].startswith(('!', 'not ')) else 'OR'
+        return [operator,
+            ('product.rec_name', *clause[1:]),
+            ('plan.rec_name', *clause[1:]),
+            ]
+
 
 class PlanProductLine(ModelSQL, ModelView, tree(separator='/')):
     'Product Cost Plan Product Line'
