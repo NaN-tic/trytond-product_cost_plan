@@ -498,3 +498,39 @@ msgstr "D'acord"
 msgctxt "wizard_button:product.cost.plan.create_bom,start,end:"
 msgid "Cancel"
 msgstr "Cancel·la"
+
+msgctxt "field:product.cost.plan,products_tree:"
+msgid "Products"
+msgstr "Productes"
+
+msgctxt "field:product.cost.plan.product_line,uom_category:"
+msgid "UoM Category"
+msgstr "Categoria de la UdM"
+
+msgctxt "model:product.cost.plan,name:"
+msgid "Product Cost Plan"
+msgstr "Pla de costos de producte"
+
+msgctxt "model:product.cost.plan.bom_line,name:"
+msgid "Product Cost Plan BOM"
+msgstr "Llista de materials del pla de costos del producte"
+
+msgctxt "model:product.cost.plan.cost,name:"
+msgid "Plan Cost"
+msgstr "Pla de costos"
+
+msgctxt "model:product.cost.plan.cost.type,name:"
+msgid "Plan Cost Type"
+msgstr "Tipus de cost del pla"
+
+msgctxt "model:product.cost.plan.create_bom.start,name:"
+msgid "Create BOM Start"
+msgstr "Inici de la creació de la llista de materials"
+
+msgctxt "model:product.cost.plan.product_line,name:"
+msgid "Product Cost Plan Product Line"
+msgstr "Línia de producte del pla de costos"
+
+msgctxt "model:production.configuration.cost_plan,name:"
+msgid "Production Configuration Cost Plan"
+msgstr "Configuració de la producció del pla de costos"
