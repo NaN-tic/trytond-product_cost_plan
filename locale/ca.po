@@ -2,14 +2,6 @@
 msgid ""
 msgstr "Content-Type: text/plain; charset=utf-8\n"
 
-msgctxt "field:product.cost.plan,additional_costs:"
-msgid "Additional Costs"
-msgstr "Costos addicionals"
-
-msgctxt "field:product.cost.plan,additional_costs_margin:"
-msgid "Additional Costs Margin %"
-msgstr "Marge dels costos addicionals (%)"
-
 msgctxt "field:product.cost.plan,all_products:"
 msgid "All Products"
 msgstr "Tots els productes"
@@ -38,10 +30,6 @@ msgctxt "field:product.cost.plan,operations:"
 msgid "Operations"
 msgstr "Operacions"
 
-msgctxt "field:product.cost.plan,operations_cost_margin:"
-msgid "Operations Cost Margin %"
-msgstr "Marge del cost de les operacions (%)"
-
 msgctxt "field:product.cost.plan,product:"
 msgid "Product"
 msgstr "Producte"
@@ -49,10 +37,6 @@ msgstr "Producte"
 msgctxt "field:product.cost.plan,product_cost_price:"
 msgid "Product Cost Price"
 msgstr "Preu de cost del producte"
-
-msgctxt "field:product.cost.plan,product_list_price:"
-msgid "Product List Price"
-msgstr "Preu de venda del producte"
 
 msgctxt "field:product.cost.plan,product_uom_category:"
 msgid "Product UoM Category"
@@ -66,17 +50,9 @@ msgctxt "field:product.cost.plan,products_cost:"
 msgid "Products Cost"
 msgstr "Cost dels materials"
 
-msgctxt "field:product.cost.plan,products_cost_margin:"
-msgid "Products Cost Margin %"
-msgstr "Marge del cost dels materials (%)"
-
 msgctxt "field:product.cost.plan,quantity:"
 msgid "Quantity"
 msgstr "Quantitat"
-
-msgctxt "field:product.cost.plan,scales:"
-msgid "Scaling"
-msgstr "Escalat"
 
 msgctxt "field:product.cost.plan,uom:"
 msgid "UoM"
@@ -85,22 +61,6 @@ msgstr "UdM"
 msgctxt "field:product.cost.plan,uom_digits:"
 msgid "UoM Digits"
 msgstr "Digits UdM"
-
-msgctxt "field:product.cost.plan.additional_cost,calculation:"
-msgid "Calculation"
-msgstr "Càlcul"
-
-msgctxt "field:product.cost.plan.additional_cost,cost:"
-msgid "Cost"
-msgstr "Cost"
-
-msgctxt "field:product.cost.plan.additional_cost,plan:"
-msgid "Plan"
-msgstr "Pla"
-
-msgctxt "field:product.cost.plan.additional_cost,type:"
-msgid "Type"
-msgstr "Tipus"
 
 msgctxt "field:product.cost.plan.bom_line,bom:"
 msgid "BOM"
@@ -182,46 +142,6 @@ msgctxt "field:product.cost.plan.product_line,uom_digits:"
 msgid "UoM Digits"
 msgstr "Digits UdM"
 
-msgctxt "field:product.cost.plan.scale,additional_cost:"
-msgid "Additional Cost"
-msgstr "Cost addicional"
-
-msgctxt "field:product.cost.plan.scale,cost_price:"
-msgid "Unit Cost Price"
-msgstr "Preu de cost unitari"
-
-msgctxt "field:product.cost.plan.scale,list_price:"
-msgid "Unit List Price"
-msgstr "Preu de venda unitari"
-
-msgctxt "field:product.cost.plan.scale,operations_cost:"
-msgid "Operations Cost"
-msgstr "Cost d'operacions"
-
-msgctxt "field:product.cost.plan.scale,operator_cost:"
-msgid "Employee Cost"
-msgstr "Cost de l'empleat"
-
-msgctxt "field:product.cost.plan.scale,plan:"
-msgid "Plan"
-msgstr "Pla"
-
-msgctxt "field:product.cost.plan.scale,products_cost:"
-msgid "Products Cost"
-msgstr "Cost dels productes"
-
-msgctxt "field:product.cost.plan.scale,quantity:"
-msgid "Quantity"
-msgstr "Quantitat"
-
-msgctxt "field:product.cost.plan.scale,uom:"
-msgid "UoM"
-msgstr "UdM"
-
-msgctxt "field:product.cost.plan.scale,uom_digits:"
-msgid "UoM Digits"
-msgstr "Dígits UdM"
-
 msgctxt "field:product.cost.plan.step_line,calculation:"
 msgid "Calculation"
 msgstr "Càlcul"
@@ -229,10 +149,6 @@ msgstr "Càlcul"
 msgctxt "field:product.cost.plan.step_line,cost_method:"
 msgid "Cost Method"
 msgstr "Mètode de cost"
-
-msgctxt "field:product.cost.plan.step_line,cost_employeee:"
-msgid "Cost Price (Employee)"
-msgstr "Preu de cost (Empleat)"
 
 msgctxt "field:product.cost.plan.step_line,cost_price:"
 msgid "Cost Price"
@@ -261,10 +177,6 @@ msgstr "Dígits de la Quantitat"
 msgctxt "field:product.cost.plan.step_line,time:"
 msgid "Time"
 msgstr "Temps"
-
-msgctxt "field:product.cost.plan.step_line,time_employee:"
-msgid "Time (Employee)"
-msgstr "Temps (Empleat)"
 
 msgctxt "field:product.cost.plan.step_line,unit_cost:"
 msgid "Unit Cost"
@@ -328,10 +240,6 @@ msgctxt "model:ir.action,name:act_product_cost_plan_bom_line"
 msgid "Product Cost Plan BOM"
 msgstr "LdM Pla de costos de producte"
 
-msgctxt "model:ir.action,name:act_product_cost_plan_cost_type"
-msgid "Plan Additional Cost Type"
-msgstr "Tipus de cost addicional del pla"
-
 msgctxt "model:ir.action,name:act_product_cost_plan_product_line"
 msgid "Product Cost Plan Product Line"
 msgstr "Línia de producte de Pla de costos de producte"
@@ -349,10 +257,6 @@ msgctxt "model:ir.message,text:lacks_the_product"
 msgid "The Cost Plan \"%(cost_plan)s\" lacks the product."
 msgstr "El pla de costos \"%(cost_plan)s\" no té producte."
 
-msgctxt "model:ir.message,text:msg_additional_cost_type_unique"
-msgid "Each additional cost type can only appear once per cost plan."
-msgstr "Cada tipus de cost addicional només pot aparèixer una vegada per pla de costos."
-
 msgctxt "model:ir.message,text:msg_operation_line_quantity_uom_required"
 msgid ""
 "The operation line \"%(line)s\" requires a Quantity UoM for standard "
@@ -366,10 +270,6 @@ msgid "The line \"%(line)s\" can only set plan or parent, not both options."
 msgstr ""
 "La línia \"%(line)s\" només es pot relacionar amb un pla de cost o un pare, "
 "no les dues opcions."
-
-msgctxt "model:ir.message,text:msg_step_lines_missing_routing_information"
-msgid "Enter an operation, calculation and time for each routing step. Standard steps also require a positive quantity."
-msgstr "Indiqueu l’operació, el càlcul i el temps de cada etapa de la ruta. Les etapes estàndard també requereixen una quantitat positiva."
 
 msgctxt "model:ir.message,text:product_lines_will_be_removed"
 msgid "It will remove the existing Product Lines in this plan."
@@ -391,17 +291,9 @@ msgctxt "model:ir.ui.menu,name:menu_product_cost_plan"
 msgid "Product Cost Plan"
 msgstr "Pla de costos de producte"
 
-msgctxt "model:ir.ui.menu,name:menu_product_cost_plan_cost_type"
-msgid "Plan Additional Cost Type"
-msgstr "Tipus de cost addicional del pla"
-
 msgctxt "model:product.cost.plan,string:"
 msgid "Product Cost Plan"
 msgstr "Pla de costos del producte"
-
-msgctxt "model:product.cost.plan.additional_cost,string:"
-msgid "Product Cost Plan Additional Cost"
-msgstr "Cost addicional del pla de costos del producte"
 
 msgctxt "model:product.cost.plan.bom_line,string:"
 msgid "Product Cost Plan Bom Line"
@@ -419,10 +311,6 @@ msgctxt "model:product.cost.plan.product_line,string:"
 msgid "Product Cost Plan Product Line"
 msgstr "Pla de costos del producte Línia de productes"
 
-msgctxt "model:product.cost.plan.scale,string:"
-msgid "Product Cost Plan Scale"
-msgstr "Escala del pla de costos del producte"
-
 msgctxt "model:product.cost.plan.step_line,string:"
 msgid "Product Cost Plan Step Line"
 msgstr "Línia de passos del pla de costos del producte"
@@ -438,14 +326,6 @@ msgstr "Pla de costos de producte"
 msgctxt "model:res.group,name:group_product_cost_plan_admin"
 msgid "Product Cost Plan Administration"
 msgstr "Administració Pla de costos de producte"
-
-msgctxt "selection:product.cost.plan.additional_cost,calculation:"
-msgid "Fixed"
-msgstr "Fix"
-
-msgctxt "selection:product.cost.plan.additional_cost,calculation:"
-msgid "Standard"
-msgstr "Estàndard"
 
 msgctxt "selection:product.cost.plan.step_line,calculation:"
 msgid "Fixed"
@@ -479,6 +359,184 @@ msgctxt "view:product.cost.plan.product_line:"
 msgid "Product Cost Plan Product Line"
 msgstr "Línia de producte de Pla de costos de producte"
 
+msgctxt "view:product.cost.plan:"
+msgid "BOM Configuration"
+msgstr "Configuració de llistes de materials"
+
+msgctxt "view:product.cost.plan:"
+msgid "Notes"
+msgstr "Notes"
+
+msgctxt "view:product.cost.plan:"
+msgid "Operations"
+msgstr "Operacions"
+
+msgctxt "view:product.cost.plan:"
+msgid "Products"
+msgstr "Productes"
+
+msgctxt "wizard_button:product.cost.plan.create_bom,start,bom:"
+msgid "Ok"
+msgstr "D'acord"
+
+msgctxt "wizard_button:product.cost.plan.create_bom,start,end:"
+msgid "Cancel"
+msgstr "Cancel·la"
+
+msgctxt "field:product.cost.plan,products_tree:"
+msgid "Products"
+msgstr "Productes"
+
+msgctxt "field:product.cost.plan.product_line,uom_category:"
+msgid "UoM Category"
+msgstr "Categoria de la UdM"
+
+msgctxt "model:product.cost.plan,name:"
+msgid "Product Cost Plan"
+msgstr "Pla de costos de producte"
+
+msgctxt "model:product.cost.plan.bom_line,name:"
+msgid "Product Cost Plan BOM"
+msgstr "Llista de materials del pla de costos del producte"
+
+msgctxt "model:product.cost.plan.create_bom.start,name:"
+msgid "Create BOM Start"
+msgstr "Inici de la creació de la llista de materials"
+
+msgctxt "model:product.cost.plan.product_line,name:"
+msgid "Product Cost Plan Product Line"
+msgstr "Línia de producte del pla de costos"
+
+msgctxt "model:production.configuration.cost_plan,name:"
+msgid "Production Configuration Cost Plan"
+msgstr "Configuració de la producció del pla de costos"
+
+msgctxt "field:product.cost.plan,additional_costs:"
+msgid "Additional Costs"
+msgstr "Costos addicionals"
+
+msgctxt "field:product.cost.plan,additional_costs_margin:"
+msgid "Additional Costs Margin %"
+msgstr "Marge dels costos addicionals (%)"
+
+msgctxt "field:product.cost.plan,operations_cost_margin:"
+msgid "Operations Cost Margin %"
+msgstr "Marge del cost de les operacions (%)"
+
+msgctxt "field:product.cost.plan,product_list_price:"
+msgid "Product List Price"
+msgstr "Preu de venda del producte"
+
+msgctxt "field:product.cost.plan,products_cost_margin:"
+msgid "Products Cost Margin %"
+msgstr "Marge del cost dels materials (%)"
+
+msgctxt "field:product.cost.plan,scales:"
+msgid "Scaling"
+msgstr "Escalat"
+
+msgctxt "field:product.cost.plan.additional_cost,calculation:"
+msgid "Calculation"
+msgstr "Càlcul"
+
+msgctxt "field:product.cost.plan.additional_cost,cost:"
+msgid "Cost"
+msgstr "Cost"
+
+msgctxt "field:product.cost.plan.additional_cost,plan:"
+msgid "Plan"
+msgstr "Pla"
+
+msgctxt "field:product.cost.plan.additional_cost,type:"
+msgid "Type"
+msgstr "Tipus"
+
+msgctxt "field:product.cost.plan.scale,additional_cost:"
+msgid "Additional Cost"
+msgstr "Cost addicional"
+
+msgctxt "field:product.cost.plan.scale,cost_price:"
+msgid "Unit Cost Price"
+msgstr "Preu de cost unitari"
+
+msgctxt "field:product.cost.plan.scale,list_price:"
+msgid "Unit List Price"
+msgstr "Preu de venda unitari"
+
+msgctxt "field:product.cost.plan.scale,operations_cost:"
+msgid "Operations Cost"
+msgstr "Cost d'operacions"
+
+msgctxt "field:product.cost.plan.scale,operator_cost:"
+msgid "Employee Cost"
+msgstr "Cost de l'empleat"
+
+msgctxt "field:product.cost.plan.scale,plan:"
+msgid "Plan"
+msgstr "Pla"
+
+msgctxt "field:product.cost.plan.scale,products_cost:"
+msgid "Products Cost"
+msgstr "Cost dels productes"
+
+msgctxt "field:product.cost.plan.scale,quantity:"
+msgid "Quantity"
+msgstr "Quantitat"
+
+msgctxt "field:product.cost.plan.scale,uom:"
+msgid "UoM"
+msgstr "UdM"
+
+msgctxt "field:product.cost.plan.scale,uom_digits:"
+msgid "UoM Digits"
+msgstr "Dígits UdM"
+
+msgctxt "field:product.cost.plan.step_line,cost_employeee:"
+msgid "Cost Price (Employee)"
+msgstr "Preu de cost (Empleat)"
+
+msgctxt "field:product.cost.plan.step_line,time_employee:"
+msgid "Time (Employee)"
+msgstr "Temps (Empleat)"
+
+msgctxt "model:ir.action,name:act_product_cost_plan_cost_type"
+msgid "Plan Additional Cost Type"
+msgstr "Tipus de cost addicional del pla"
+
+msgctxt "model:ir.message,text:msg_additional_cost_type_unique"
+msgid "Each additional cost type can only appear once per cost plan."
+msgstr ""
+"Cada tipus de cost addicional només pot aparèixer una vegada per pla de "
+"costos."
+
+msgctxt "model:ir.message,text:msg_step_lines_missing_routing_information"
+msgid ""
+"Enter an operation, calculation and time for each routing step. Standard "
+"steps also require a positive quantity."
+msgstr ""
+"Indiqueu l’operació, el càlcul i el temps de cada etapa de la ruta. Les "
+"etapes estàndard també requereixen una quantitat positiva."
+
+msgctxt "model:ir.ui.menu,name:menu_product_cost_plan_cost_type"
+msgid "Plan Additional Cost Type"
+msgstr "Tipus de cost addicional del pla"
+
+msgctxt "model:product.cost.plan.additional_cost,string:"
+msgid "Product Cost Plan Additional Cost"
+msgstr "Cost addicional del pla de costos del producte"
+
+msgctxt "model:product.cost.plan.scale,string:"
+msgid "Product Cost Plan Scale"
+msgstr "Escala del pla de costos del producte"
+
+msgctxt "selection:product.cost.plan.additional_cost,calculation:"
+msgid "Fixed"
+msgstr "Fix"
+
+msgctxt "selection:product.cost.plan.additional_cost,calculation:"
+msgid "Standard"
+msgstr "Estàndard"
+
 msgctxt "view:product.cost.plan.scale:"
 msgid ""
 "It will modify the product's field loosing the current value. Are you sure?"
@@ -498,32 +556,8 @@ msgid "Additional Costs"
 msgstr "Costos addicionals"
 
 msgctxt "view:product.cost.plan:"
-msgid "BOM Configuration"
-msgstr "Configuració de llistes de materials"
-
-msgctxt "view:product.cost.plan:"
-msgid "Notes"
-msgstr "Notes"
-
-msgctxt "view:product.cost.plan:"
-msgid "Operations"
-msgstr "Operacions"
-
-msgctxt "view:product.cost.plan:"
-msgid "Products"
-msgstr "Productes"
-
-msgctxt "view:product.cost.plan:"
 msgid "Scaling"
 msgstr "Escalat"
-
-msgctxt "wizard_button:product.cost.plan.create_bom,start,bom:"
-msgid "Ok"
-msgstr "D'acord"
-
-msgctxt "wizard_button:product.cost.plan.create_bom,start,end:"
-msgid "Cancel"
-msgstr "Cancel·la"
 
 msgctxt "field:product.cost.plan.create_bom.start,plan:"
 msgid "Cost Plan"
